@@ -1,15 +1,13 @@
 var toBuffer = require('data-uri-to-buffer')
 
 function parseDataUri (dataUri) {
+  var data = toBuffer(dataUri)
+  var mime = dataUri.substring(5, dataUri.indexOf(',')).split(';')[0]
 
   return {
-    mimeType: normalizeMimeType(parseMimeType(dataUri)),
-    data: toBuffer(dataUri)
+    mimeType: mime ? normalizeMimeType(mime) : 'text/plain;charset=' + data.charset,
+    data: data
   }
-}
-
-function parseMimeType(uri) {
-  return uri.substring(5, uri.indexOf(';'))
 }
 
 var prefix = /^(\w+\/)+/
